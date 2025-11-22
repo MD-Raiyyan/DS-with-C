@@ -1,0 +1,103 @@
+// Online C compiler to run C program online
+#include <stdio.h>
+#include<stdlib.h>
+struct Node{
+    int data;
+    struct Node *link;
+};struct Node *head = NULL;
+void add(int d){
+    struct Node *newNode =(struct Node*)malloc(sizeof(struct Node));
+    newNode->data = d;
+    newNode->link=NULL;
+    
+    if(head == NULL){
+        head = newNode;
+}else{
+    struct Node *current = head;
+    while (current->link!=NULL){
+        current = current->link;
+    }
+    current->link = newNode;
+}}
+void addbe(int n){
+    struct Node *newNode = (struct Node*)malloc(sizeof(struct Node));
+    newNode->data = n;
+    newNode->link = head;
+    head = newNode;
+}
+void deleteend(){
+    struct Node *current = head;
+    struct Node *prev = NULL;
+    if(current == NULL){
+        printf("the linked list is empty  :\n");
+        return;
+    }
+    while(current->link!=NULL){
+        prev = current;
+        current = current->link;
+    }
+    prev->link = NULL;
+    free(current);
+}
+void cmprdelete(int n){
+    struct Node *current = head;
+    struct Node *prev = NULL;
+    if(head == NULL){
+        printf("The linked list is empty \n");
+        return;
+    }
+    while (current != NULL && current->data != n){
+        prev = current;
+        current = current->link;
+    }
+    if(current == NULL){
+        printf("the node is not present in the linked list \n");
+        return;
+    }
+    prev->link = current->link;
+    free(current);
+    printf("element %d deleted from the LINKED LIST :\n",n);
+
+    }
+
+void display(){
+    struct Node *current;
+    current = head;
+    if(head == NULL){
+        printf("The linked list is empty :");
+        return;
+    }
+    while(current != NULL){
+        printf("%d ",current->data);
+        current = current->link;
+    }printf("\n");
+}
+int deletebeg(){
+    struct Node *current = head;
+    head = head->link;
+    free(current);
+}
+int main() {
+    
+    head = (struct Node *)malloc(sizeof(struct Node));
+    head = NULL;
+    printf("Enter the data that is to be stored :");
+    int d;
+    scanf("%d",&d);
+    add(d);
+    add(3);
+    add(5);
+    add(7);
+    add(1);
+    add(3);
+    display();
+    deletebeg();
+    display();
+    addbe(65);
+    display();
+    deleteend();
+    display();
+    cmprdelete(7);
+    display();
+    printf("\n %d",head->data);
+}
